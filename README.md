@@ -7,7 +7,7 @@ MarkoKaartinen.net blogin staattinen [Hugo](https://gohugo.io/)-versio.
 
 ## Vaatimukset
 
-- Hugo extended (kehitetty versiolla 0.170.1)
+- Hugo extended (kehitetty versiolla 0.171.0)
 - Node.js 22.15 tai uudempi (Tailwind-CLI, Pagefind ja reaktioiden emojivalitsin tarvitsevat sen). Aja `npm ci` ennen ensimmäistä koontia: Hugo lukee emojivalitsimen koodin ja suomenkielisen emojidatan `node_modules`-kansiosta.
 - ImageMagick vain jakokuvien pohjien uudelleen luontiin (`scripts/og/luo-pohjat.sh`)
 
