@@ -4,7 +4,7 @@ date: 2026-12-21T15:16:00
 description: "Entinen Obsidian-vault kävi liian sekavaksi, joten rakensin uuden Steph Angon eli Kepanon mallin mukaan. Mukana 1–7-arviointiasteikko, Bases, Web Clipper ja Obsidian Sync."
 categories: ["Tietokoneet"]
 tags: ["obsidian", "nexus", "muistiinpanot", "tekoäly"]
-# mastodon_post_id: ""
+mastodon_post_id: "117824497980184174"
 ---
 
 Entinen [Obsidian](https://obsidian.md)-vault oli mennyt suht sekavaksi, joten päätin aloittaa puhtaalta pöydältä. Tuloksena on **Nexus** ja kerron nyt hieman miten se syntyi.
