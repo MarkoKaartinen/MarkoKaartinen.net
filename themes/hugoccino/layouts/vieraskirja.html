@@ -75,6 +75,7 @@
   {{- end }}
 </article>
 {{- if $api }}
+{{ partial "teksti-lib.html" . }}
 {{- $js := resources.Get "js/vieraskirja.js" | resources.Minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 {{- end }}

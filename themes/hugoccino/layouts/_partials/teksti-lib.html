@@ -1,0 +1,6 @@
+{{- /* Käyttäjien tekstien näyttäminen, ladataan ennen vieraskirja- ja kommenttiskriptiä */ -}}
+{{- with resources.Get "js/teksti-lib.js" }}
+  {{- with . | resources.Minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+  {{- end }}
+{{- end }}
