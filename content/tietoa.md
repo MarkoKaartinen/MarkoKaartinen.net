@@ -21,7 +21,9 @@ Sivusto on ehtinyt vaihtaa alustaa useaan otteeseen. Sisältö on kuitenkin säi
 
 Artikkelit ja sivut ovat markdown-tiedostoja, joten ne on helppo siirtää minne tahansa. [Hugo](https://gohugo.io) rakentaa niistä sivuston, ja ulkoasu on oma teema, jossa on [Tailwind](https://tailwindcss.com) ja [Catppuccinin](https://catppuccin.com) värit. Fontit ([JetBrains Mono](https://www.jetbrains.com/lp/mono/) ja [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/)) tulevat omalta palvelimelta.
 
-Haku toimii selaimessa, ja koko tekstin haun tekee [Pagefind](https://pagefind.app). Kommentit tulevat Mastodonista: artikkelin julkaisupostaukseen vastaamalla pääsee mukaan keskusteluun. Vanhat WordPress- ja Laravel-ajan kommentit on säilytetty artikkeleiden lopussa.
+Haku toimii selaimessa, ja koko tekstin haun tekee [Pagefind](https://pagefind.app).
+
+Artikkeleita voi kommentoida suoraan blogissa: nimimerkki ja viesti riittävät, kotisivun voi halutessaan lisätä. Sähköpostiosoitetta tai käyttäjätiliä ei tarvita. Kommentit näkyvät hyväksynnän jälkeen, ja jos haluat oman kommenttisi pois, laita viestiä. Osaan artikkeleista voi vastata myös Mastodonissa tai muussa fediversessä julkaisupostauksen kautta. Blogin ja Mastodonin kommentit sekä vanhat WordPress- ja Laravel-ajan kommentit näkyvät samassa listassa artikkelin lopussa.
 
 Koko sivusto ja teema ovat avointa lähdekoodia ja nähtävissä GitHubissa: [MarkoKaartinen/MarkoKaartinen.net](https://github.com/MarkoKaartinen/MarkoKaartinen.net).
 
