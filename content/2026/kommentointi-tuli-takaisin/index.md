@@ -4,7 +4,7 @@ date: 2026-12-22T12:47:00
 description: "Blogin artikkeleita voi taas kommentoida suoraan sivulla, ilman Mastodonia tai tunnuksia."
 categories: ["Kulisseissa"]
 tags: ["blogi", "kommentit", "kommentointi", "ominaisuus"]
-# mastodon_post_id: ""
+mastodon_post_id: "117829578146943374"
 ---
 
 Pienoisen pohdinnan jälkeen toin kommentoinnin takaisin tänne blogiin.
