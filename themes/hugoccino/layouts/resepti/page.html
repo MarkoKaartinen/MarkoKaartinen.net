@@ -73,7 +73,7 @@
   {{ partial "related.html" . }}
   {{ partial "article-nav.html" . }}
 
-  {{ partial "mastodon-comments.html" . }}
+  {{ partial "kommentit.html" . }}
 </article>
 {{- $js := resources.Get "js/resepti.js" | resources.Minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

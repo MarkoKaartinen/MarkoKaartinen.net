@@ -33,6 +33,8 @@ Komento ei ylikirjoita olemassa olevaa tiedostoa. Sama ilman apukomentoa: `hugo 
 
 Kun sisältö on valmis, poista front matterista `draft: true`. Artikkelin `date` on julkaisuaika (`2026-11-09T08:30:00`, ilman aikavyöhykettä). Jos artikkelista on postaus Mastodonissa, lisää sen tunnus kenttään `mastodon_post_id`, niin keskustelu näkyy artikkelin kommentteina.
 
+Artikkelin kommenteissa näkyvät samassa listassa vanhat kommentit (`kommentit.json`), Mastodonin vastaukset ja sivulta lähetetyt kommentit, jotka haetaan API:sta (`params.comments.api`). Kommentointilomakkeen voi sulkea artikkelista etumatterin kentällä `kommentointi: false`.
+
 ### Kategorian valinta
 
 Artikkelilla on täsmälleen yksi kategoria (`categories: ["Mobiili"]`), ja nimi kirjoitetaan täsmälleen alla olevassa muodossa. Tarkempi aihe, laite, merkki ja julkaisumuoto kirjataan avainsanoiksi (`tags`).

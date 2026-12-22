@@ -39,6 +39,10 @@ timeZone = 'Europe/Helsinki'
   [params.boosts]
     api = 'https://api.markokaartinen.net/api/v1/boosts'
 
+  # Artikkelien kommentit: lista (GET ?path=), lähetys (POST) ja lomaketunnus (GET <api>/form-token). Tyhjä api piilottaa lomakkeen ja sivulta lähetetyt kommentit.
+  [params.comments]
+    api = 'https://api.markokaartinen.net/api/v1/comments'
+
   # Joulukalenteri: luukut, reaktiot ja tervehdykset haetaan API:sta (year = kalenterin vuosi). Tyhjä api piilottaa kalenterin.
   [params.calendar]
     year = 2026

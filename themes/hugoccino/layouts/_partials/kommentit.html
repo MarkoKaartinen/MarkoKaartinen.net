@@ -1,0 +1,60 @@
+{{- /*
+  Kommentit yhdessä listassa: vanhat (kommentit.json, staattisena), Mastodonin vastaukset (mastodon_post_id)
+  ja sivulta lähetetyt (API). Kaksi jälkimmäistä haetaan selaimessa ja lomitetaan aikajärjestykseen.
+  Lomake ja sivulta lähetetyt kommentit ovat vain artikkeleissa. Frontmatterin "kommentointi: false" sulkee lomakkeen.
+*/ -}}
+{{- $m := site.Params.mastodon }}
+{{- $post := .Params.mastodon_post_id }}
+{{- $api := cond (eq .Type "artikkeli") (site.Params.comments.api | default "") "" }}
+{{- $open := and $api (ne .Params.kommentointi false) }}
+{{- $old := slice }}
+{{- with .Resources.Get "kommentit.json" }}{{ $old = . | transform.Unmarshal }}{{ end }}
+{{- if or $old $post $api }}
+<section id="keskustelu" class="komm-section mt-12 pt-6 border-t border-surface0"{{ with $post }} data-instance="{{ $m.instance }}" data-status="{{ . }}" data-author="{{ $m.account }}"{{ end }}{{ with $api }} data-api="{{ . }}" data-path="{{ $.RelPermalink | strings.TrimSuffix "/" }}"{{ end }}{{ if $open }} data-open{{ end }}>
+  <h2 class="font-mono font-bold text-xl mb-2"><span class="text-overlay0 select-none">## </span>Kommentit <span data-total class="text-sm font-normal text-meta">{{ with $old }}({{ len . }}){{ end }}</span></h2>
+  {{- if $post }}
+  <p class="text-sm text-subtext0 leading-relaxed">
+    {{ if $open }}Voit kommentoida täällä blogissa tai{{ else }}Kommentoi{{ end }} vastaamalla julkaisupostaukseen Mastodonissa tai muussa fediversessä. Jos tilisi on toisella palvelimella, kopioi viestin osoite ja liitä se oman palvelimesi hakuun.
+  </p>
+  {{- end }}
+  {{- if or $post $open }}
+  <p class="mt-3 flex flex-wrap gap-3">
+    {{- if $open }}
+    <a data-to-form href="#kommenttilomake" hidden class="inline-flex items-center gap-2 rounded border border-mauve px-4 py-2 font-mono text-sm text-mauve hover:bg-mauve hover:text-crust">{{ partial "icon.html" (dict "name" "lucide/message-square" "class" "size-4") }}Vastaa blogissa</a>
+    {{- end }}
+    {{- if $post }}
+    {{- $url := printf "%s/%v" $m.profile $post }}
+    <a data-post-link href="{{ $url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded border border-mauve px-4 py-2 font-mono text-sm text-mauve hover:bg-mauve hover:text-crust">{{ partial "icon.html" (dict "name" "simple/mastodon" "class" "size-4") }}Vastaa Mastodonissa</a>
+    <button type="button" data-copy data-url="{{ $url }}" class="rounded border border-surface1 px-4 py-2 font-mono text-sm text-subtext0 hover:border-mauve hover:text-mauve">kopioi osoite</button>
+    {{- end }}
+  </p>
+  {{- end }}
+  <template data-icons>
+    <span data-icon="likes">{{ partial "icon.html" (dict "name" "lucide/star" "class" "size-4") }}</span>
+    <span data-icon="author">{{ partial "icon.html" (dict "name" "lucide/coffee" "class" "size-4") }}</span>
+    <span data-icon="boosts">{{ partial "icon.html" (dict "name" "lucide/repeat-2" "class" "size-4") }}</span>
+    <span data-icon="reply">{{ partial "icon.html" (dict "name" "lucide/reply" "class" "size-3.5") }}</span>
+    <span data-icon="mastodon">{{ partial "icon.html" (dict "name" "simple/mastodon" "class" "size-3.5") }}</span>
+    <span data-icon="sivu">{{ partial "icon.html" (dict "name" "lucide/message-square" "class" "size-3.5") }}</span>
+  </template>
+  <p data-info hidden role="status" class="mt-6 font-mono text-sm text-meta"></p>
+  <ul data-list class="komm-list komm-root">
+    {{- range sort $old "date" }}
+      {{- if not .parent }}{{ partial "vanha-kommentti.html" (dict "c" . "all" $old) }}{{ end }}
+    {{- end }}
+  </ul>
+  {{- if $open }}{{ partial "kommenttilomake.html" . }}{{ end }}
+  {{- if or $post $api }}
+  <noscript><p class="mt-6 text-sm text-subtext0">Uudemmat kommentit ja kommentointi vaativat JavaScriptin.{{ with $post }} Keskustelu löytyy myös <a href="{{ $m.profile }}/{{ . }}" class="text-blue hover:text-sapphire">Mastodonista</a>.{{ end }}</p></noscript>
+  {{- end }}
+</section>
+{{- if or $post $api }}
+  {{- if $post }}{{ partial "mastodon-lib.html" . }}{{ end }}
+  {{- if $api }}{{ partial "teksti-lib.html" . }}{{ end }}
+  {{- with resources.Get "js/kommentit.js" }}
+    {{- with . | resources.Minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- end }}

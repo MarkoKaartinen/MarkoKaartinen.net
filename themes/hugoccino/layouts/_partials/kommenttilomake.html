@@ -1,0 +1,52 @@
+{{- /* Kommenttilomake. kommentit.js näyttää sen ja siirtää vastattavan kommentin alle. */ -}}
+  <div id="kommenttilomake" data-form-home class="mt-8">
+      <form data-form novalidate hidden aria-labelledby="komm-f-otsikko" class="space-y-4 rounded-lg border border-surface0 bg-mantle p-4 sm:p-5">
+        <div class="flex flex-wrap items-baseline justify-between gap-3">
+          <h3 id="komm-f-otsikko" data-form-title class="font-mono font-bold">Jätä kommentti</h3>
+          <button type="button" data-cancel hidden class="tap font-mono text-sm text-subtext0 hover:text-mauve">peruuta vastaus</button>
+        </div>
+        <div>
+          <label for="komm-f-nimimerkki" class="mb-1 block font-mono text-sm text-subtext1">Nimimerkki <span class="text-red" aria-hidden="true">*</span></label>
+          <input id="komm-f-nimimerkki" name="nickname" type="text" maxlength="80" required autocomplete="nickname" aria-describedby="komm-f-nimimerkki-virhe" class="w-full rounded-md border border-surface1 bg-base px-3 py-2 text-text outline-none placeholder:text-overlay0 focus:border-mauve">
+          <p id="komm-f-nimimerkki-virhe" data-error="nickname" class="mt-1 text-sm text-red" hidden></p>
+        </div>
+        <div>
+          <label for="komm-f-kotisivu" class="mb-1 block font-mono text-sm text-subtext1">Kotisivu <span class="text-meta">(valinnainen)</span></label>
+          <input id="komm-f-kotisivu" name="homepage" type="url" maxlength="2048" inputmode="url" autocomplete="off" placeholder="https://" aria-describedby="komm-f-kotisivu-virhe" class="w-full rounded-md border border-surface1 bg-base px-3 py-2 text-text outline-none placeholder:text-overlay0 focus:border-mauve">
+          <p id="komm-f-kotisivu-virhe" data-error="homepage" class="mt-1 text-sm text-red" hidden></p>
+        </div>
+        <div>
+          <label for="komm-f-viesti" class="mb-1 block font-mono text-sm text-subtext1">Viesti <span class="text-red" aria-hidden="true">*</span></label>
+          <textarea id="komm-f-viesti" name="message" rows="5" maxlength="5000" required aria-describedby="komm-f-viesti-virhe" class="w-full resize-y rounded-md border border-surface1 bg-base px-3 py-2 text-text outline-none placeholder:text-overlay0 focus:border-mauve"></textarea>
+          <div class="mt-1 flex items-start justify-between gap-4 font-mono text-xs text-meta">
+            <details id="komm-f-viesti-ohje" class="min-w-0 flex-1">
+              <summary class="tap cursor-pointer select-none hover:text-mauve">muotoiluohje</summary>
+              <div class="mt-2 space-y-1.5 rounded-md border border-surface0 bg-base p-3 text-subtext1">
+                <p><code>**lihavointi**</code> &rarr; <strong>lihavointi</strong></p>
+                <p><code>*kursiivi*</code> tai <code>_kursiivi_</code> &rarr; <em>kursiivi</em></p>
+                <p><code>`koodi`</code> &rarr; <code class="rounded bg-surface0 px-1">koodi</code></p>
+                <p>koodilohko: omille riveilleen <code>```</code> ennen ja jälkeen koodin, värit kielimerkinnällä (esim. <code>```php</code>, js, python, bash, json, css, html, sql)</p>
+                <p><code>[linkin teksti](https://osoite)</code> tai pelkkä osoite</p>
+                <p><code>- kohta</code> tai <code>1. kohta</code> (lista)</p>
+                <p><code>&gt; lainaus</code></p>
+                <p class="text-meta">Ei kuvia, otsikoita eikä HTML:ää. Enintään kaksi linkkiä.</p>
+              </div>
+            </details>
+            <span data-count aria-hidden="true" class="shrink-0">0 / 5000</span>
+          </div>
+          <p id="komm-f-viesti-virhe" data-error="message" class="mt-1 text-sm text-red" hidden></p>
+        </div>
+
+        {{- /* Honeypot: ei näy eikä ole tab-järjestyksessä, vain botit täyttävät */}}
+        <div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+          <label>Älä täytä tätä kenttää<input name="website" type="text" tabindex="-1" autocomplete="off" value=""></label>
+        </div>
+
+        <p class="text-xs text-meta">Nimimerkki, kotisivu ja viesti tallennetaan ja näytetään julkisesti hyväksynnän jälkeen.</p>
+        <p data-error="form_token" class="text-sm text-red" hidden></p>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="submit" data-submit class="inline-flex items-center gap-2 rounded border border-surface1 bg-base px-3 py-1.5 font-mono text-sm text-text hover:border-mauve hover:text-mauve disabled:cursor-wait disabled:opacity-60"><span class="text-green" aria-hidden="true">$</span> <span data-submit-label>lähetä kommentti</span></button>
+          <p data-status role="status" aria-live="polite" class="text-sm text-subtext1"></p>
+        </div>
+      </form>
+  </div>

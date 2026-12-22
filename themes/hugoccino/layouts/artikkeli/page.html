@@ -71,9 +71,7 @@
   {{ partial "related.html" . }}
   {{ partial "article-nav.html" . }}
 
-  {{ partial "mastodon-comments.html" . }}
-
-  {{ partial "vanhat-kommentit.html" . }}
+  {{ partial "kommentit.html" . }}
   <div id="read-ascii" hidden class="max-md:hidden pointer-events-none fixed bottom-3 right-4 z-30 rounded border border-surface1 bg-mantle/90 px-2 py-1 font-mono text-xs text-meta" aria-hidden="true"></div>
 </article>
 {{ end }}

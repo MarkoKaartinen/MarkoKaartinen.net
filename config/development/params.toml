@@ -10,3 +10,6 @@
 
 [boosts]
   api = 'https://api.markokaartinen.net.test/api/v1/boosts'
+
+[comments]
+  api = 'https://api.markokaartinen.net.test/api/v1/comments'

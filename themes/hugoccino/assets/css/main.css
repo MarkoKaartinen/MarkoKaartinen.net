@@ -1631,6 +1631,31 @@ button:hover > .kbd-quiet {
   background-color: var(--rail);
 }
 
+/* Kommentin lähteen ikoni, vastaustoiminnot ja kommentin alle siirretty lomake */
+.komm-source {
+  display: inline-flex;
+  align-self: center;
+  color: var(--ctp-meta);
+}
+.komm-actions {
+  margin-top: 0.4rem;
+}
+.komm-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 1.5rem;
+  color: var(--ctp-meta);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.komm-action:hover {
+  color: var(--ctp-mauve);
+}
+.komm-body > form {
+  margin-top: 0.75rem;
+}
 /* Mastodon-luvut: artikkelin tietorivillä ja kommenttien alla */
 .masto-meta-stats {
   display: inline-flex;
