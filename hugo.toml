@@ -66,6 +66,10 @@ timeZone = 'Europe/Helsinki'
   recipe_category = 'recipe_categories'
   recipe_tag = 'recipe_tags'
 
+# --minify (npm run build): myminify poistaa vain tyhjätilaa ja kommentteja HTML:stä, tagit ja lainausmerkit säilyvät
+[minify]
+  minifier = 'myminify'
+
 [permalinks.taxonomy]
   categories = '/kategoriat/'
   tags = '/avainsanat/'

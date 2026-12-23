@@ -5,7 +5,7 @@
     "tailwindcss": "^4.3.5"
   },
   "scripts": {
-    "build": "hugo --cleanDestinationDir && pagefind --site public",
+    "build": "hugo --cleanDestinationDir --minify && pagefind --site public",
     "search:dev": "hugo --cleanDestinationDir -d public && pagefind --site public --output-path static/pagefind"
   },
   "engines": {
